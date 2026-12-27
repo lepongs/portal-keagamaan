@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Publik — Universitas Islam Madani</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-background">
+
+    <!-- Top Utility Accent Bar -->
+    <div class="bg-light-primary text-light-on-primary py-gutter-xs px-page-margin-mobile lg:px-page-margin">
+      <div class="max-w-[1240px] mx-auto flex items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portal Resmi Akademik &amp; Dakwah Kampus</span>
+        <div class="hidden sm:flex items-center gap-gutter-lg">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">16 Rajab 1448 H • 26 Des 2026</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Penerimaan Mahasiswa Baru 2027 Dibuka</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo Universitas -->
+        <a href="#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
+          <div class="w-11 h-11 rounded-md bg-light-primary flex items-center justify-center border border-brand-gold shrink-0">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4 8.5V19H20V8.5L12 3Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M12 7.5C10.3431 7.5 9 8.84315 9 10.5C9 12.1569 10.3431 13.5 12 13.5C13.6569 13.5 15 12.1569 15 10.5C15 8.84315 13.6569 7.5 12 7.5Z" stroke="#D97706" stroke-width="1.75"/>
+              <path d="M8 19V16C8 14.8954 9.79086 14 12 14C14.2091 14 16 14.8954 16 16V19" stroke="#FFFFFF" stroke-width="1.75"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface leading-tight">Universitas Islam Madani</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Berilmu, Berakhlak, Berkemajuan</span>
+          </div>
+        </a>
+
+        <!-- Menu Utama Desktop -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#berita" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Berita</a>
+          <a href="#pengumuman" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Pengumuman</a>
+          <a href="#agenda-kajian" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Agenda Kajian</a>
+          <a href="#profil" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Profil</a>
+        </nav>
+
+        <!-- Tombol Login & Mobile Menu -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            onclick="toggleLoginModal(true)"
+            class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded border border-light-primary hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login</span>
+          </button>
+          <button
+            type="button"
+            aria-label="Buka menu navigasi"
+            onclick="document.getElementById('mobile-nav').toggleAttribute('hidden')"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container"
+          >
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <nav id="mobile-nav" hidden aria-label="Navigasi Mobile" class="md:hidden border-t border-light-outline-variant bg-light-surface px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#berita" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Berita</a>
+        <a href="#pengumuman" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Pengumuman</a>
+        <a href="#agenda-kajian" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Agenda Kajian</a>
+        <a href="#profil" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Profil</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Banner Hero: Slide Foto Kegiatan Kampus + Kutipan/Sambutan Rektor -->
+      <section id="beranda" class="bg-light-surface-container-low border-b border-light-outline-variant py-section-mobile lg:py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Slide Foto Kegiatan Kampus (8 kolom) -->
+          <div class="lg:col-span-8 relative rounded-lg overflow-hidden border border-light-outline-variant bg-light-on-surface min-h-[380px] lg:min-h-[460px] flex flex-col justify-end">
+            <img id="hero-slide-img" src="../../images/hero_campus_1.jpg" alt="Suasana pelataran kampus Universitas Islam Madani di pagi hari" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-surface-enter">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-on-background/95 via-light-on-background/80 to-light-on-background/30"></div>
+
+            <div class="relative z-10 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Sorotan Kampus</span>
+                <span id="hero-slide-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary tabular-nums">01 / 02</span>
+              </div>
+              <h1 id="hero-slide-title" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance max-w-2xl">
+                Memadukan Kedalaman Tradisi Islam &amp; Inovasi Sains Modern
+              </h1>
+              <p id="hero-slide-desc" class="font-body text-body-md lg:text-body-lg text-light-on-primary/90 max-w-xl text-pretty">
+                Pusat keunggulan pendidikan tinggi keagamaan yang melahirkan cendekiawan berintegritas moral dan berdaya saing global.
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#agenda-kajian" class="inline-flex items-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded border border-brand-gold hover:bg-light-on-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Agenda Kajian</span>
+                  </a>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="prevHeroSlide()" aria-label="Slide sebelumnya" class="w-10 h-10 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-surface transition-colors">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <button type="button" onclick="nextHeroSlide()" aria-label="Slide berikutnya" class="w-10 h-10 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-surface transition-colors">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kutipan & Sambutan Rektor + Profil Singkat (4 kolom) -->
+          <aside id="profil" class="lg:col-span-4 bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between">
+            <!-- Emerald Top Band with Portrait -->
+            <div class="bg-light-primary text-light-on-primary p-gutter-lg flex items-center gap-gutter-md border-b-2 border-brand-gold">
+              <img src="../../images/rector_portrait.jpg" alt="Prof. Dr. KH. Ahmad Fauzi, M.Ag." class="w-20 h-20 rounded-md object-cover border-2 border-brand-gold shrink-0">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full self-start">Profil &amp; Sambutan</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary leading-snug">Prof. Dr. KH. Ahmad Fauzi, M.Ag.</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Rektor Universitas Islam Madani</span>
+              </div>
+            </div>
+
+            <!-- Quote & Institutional Highlights -->
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary uppercase">Amanat Rektor</span>
+                  <span class="material-symbols-outlined text-brand-gold text-[22px]" aria-hidden="true">format_quote</span>
+                </div>
+                <blockquote class="font-headline text-headline-md text-light-on-surface italic text-pretty">
+                  &ldquo;Ilmu pengetahuan yang sejati adalah cahaya yang menuntun akal menuju kebenaran dan melembutkan hati dalam pengabdian kepada umat.&rdquo;
+                </blockquote>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Berdiri sejak 1998, UIM memadukan khazanah turats klasik dengan riset sains modern dalam ekosistem akademik yang religius.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant text-center">
+                <div class="flex flex-col">
+                  <span class="font-headline text-headline-sm text-light-primary tabular-nums">8</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fakultas</span>
+                </div>
+                <div class="flex flex-col border-x border-light-outline-variant">
+                  <span class="font-headline text-headline-sm text-light-primary tabular-nums">12.4K</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mahasiswa</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-headline text-headline-sm text-light-tertiary">Unggul</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">BAN-PT</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- Bagian Informasi Berita & Pengumuman Terkini (Disatukan) -->
+      <section id="berita" class="py-section-mobile lg:py-section bg-light-background">
+        <span id="pengumuman" class="sr-only"></span>
+        <div class="max-w-[1240px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">Kabar &amp; Informasi Resmi</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Berita &amp; Pengumuman Terkini</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-full p-gutter-xs">
+                <button type="button" onclick="filterInfo('semua', this)" class="info-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors">Semua</button>
+                <button type="button" onclick="filterInfo('berita', this)" class="info-filter-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors">Berita</button>
+                <button type="button" onclick="filterInfo('pengumuman', this)" class="info-filter-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors">Pengumuman</button>
+              </div>
+              <a href="#berita" class="font-label text-label-lg text-light-primary hover:text-light-tertiary transition-colors">Semua Informasi &rarr;</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Pengumuman 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-info-type="pengumuman" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="info-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/hero_campus_2.jpg" alt="Seleksi Beasiswa Tahfidz Semester Genap" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Pengumuman • Beasiswa</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">26 Des 2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface text-balance">Seleksi Beasiswa Tahfidz 30 Juz Semester Genap 2026/2027</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Pendaftaran daring dibuka hingga 10 Januari 2027 melalui portal kemahasiswaan UIM.</p>
+                </div>
+                <a href="#berita" class="font-label text-label-md text-light-primary pt-gutter-xs hover:text-light-tertiary">Baca Selengkapnya &rarr;</a>
+              </div>
+            </article>
+
+            <!-- Berita 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-info-type="berita" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="info-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/news_graduation.jpg" alt="Wisuda Sarjana dan Pascasarjana UIM" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Berita • Akademik</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">24 Des 2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface text-balance">Wisuda Angkatan XXIV Kukuhkan 1.240 Sarjana Berprestasi</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Sebanyak 312 wisudawan meraih predikat cumlaude dan siap mengabdi di berbagai sektor keumatan.</p>
+                </div>
+                <a href="#berita" class="font-label text-label-md text-light-primary pt-gutter-xs hover:text-light-tertiary">Baca Selengkapnya &rarr;</a>
+              </div>
+            </article>
+
+            <!-- Pengumuman 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-info-type="pengumuman" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="info-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/hero_campus_1.jpg" alt="Jadwal Pengisian KRS dan Perwalian Online" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Pengumuman • Akademik</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">22 Des 2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface text-balance">Jadwal Pengisian KRS &amp; Perwalian Online Mahasiswa Aktif</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Wajib diselesaikan sebelum 18 Januari 2027 bersama dosen pembimbing akademik.</p>
+                </div>
+                <a href="#berita" class="font-label text-label-md text-light-primary pt-gutter-xs hover:text-light-tertiary">Baca Selengkapnya &rarr;</a>
+              </div>
+            </article>
+
+            <!-- Berita 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-info-type="berita" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="info-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/news_research.jpg" alt="Mahasiswa riset di laboratorium UIM" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Berita • Riset</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">21 Des 2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface text-balance">Hibah Riset Integrasi Sains &amp; Al-Qur&rsquo;an Tahun 2027</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Lembaga Penelitian UIM membuka pendanaan bagi 45 proposal unggulan dosen dan mahasiswa.</p>
+                </div>
+                <a href="#berita" class="font-label text-label-md text-light-primary pt-gutter-xs hover:text-light-tertiary">Baca Selengkapnya &rarr;</a>
+              </div>
+            </article>
+
+            <!-- Pengumuman 3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-info-type="pengumuman" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="info-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/news_graduation.jpg" alt="Pembukaan Jalur Prestasi dan Pesantren Mitra" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Pengumuman • Admisi</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">19 Des 2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface text-balance">Pembukaan Jalur Prestasi &amp; Pesantren Mitra Tahun 2027</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Bebas biaya pendaftaran bagi santri berprestasi dari pondok pesantren mitra.</p>
+                </div>
+                <a href="#berita" class="font-label text-label-md text-light-primary pt-gutter-xs hover:text-light-tertiary">Baca Selengkapnya &rarr;</a>
+              </div>
+            </article>
+
+            <!-- Berita 3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-info-type="berita" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="info-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/news_mosque.jpg" alt="Interior Masjid Agung Al-Madani" class="w-full h-44 object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Berita • Keagamaan</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18 Des 2026</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface text-balance">Peresmian Pusat Studi Turats &amp; Manuskrip Nusantara</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Menghadirkan lebih dari 1.800 koleksi digital manuskrip ulama Nusantara abad ke-17 hingga 19.</p>
+                </div>
+                <a href="#berita" class="font-label text-label-md text-light-primary pt-gutter-xs hover:text-light-tertiary">Baca Selengkapnya &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Modul Khusus: Agenda Kajian Keagamaan Interaktif -->
+      <section id="agenda-kajian" class="py-section-mobile lg:py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary uppercase">Majelis Ilmu Kampus</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Agenda Kajian Keagamaan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Jadwal kajian rutin civitas akademika dan masyarakat umum di lingkungan Universitas Islam Madani.</p>
+            </div>
+
+            <!-- View Toggle (Kartu / Tabel) -->
+            <div class="inline-flex items-center bg-light-surface border border-light-outline-variant rounded p-gutter-xs self-start md:self-auto">
+              <button type="button" id="btn-view-card" onclick="setKajianView('card')" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+                <span>Kartu</span>
+              </button>
+              <button type="button" id="btn-view-table" onclick="setKajianView('table')" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
+                <span>Tabel</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Kategori Kajian -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter kategori kajian">
+              <button type="button" onclick="filterKajian('semua', this)" class="kajian-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md border border-light-primary">Semua Kajian</button>
+              <button type="button" onclick="filterKajian('tafsir', this)" class="kajian-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface-variant font-label text-label-md border border-light-outline-variant hover:border-light-primary">Tafsir &amp; Hadits</button>
+              <button type="button" onclick="filterKajian('fiqih', this)" class="kajian-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface-variant font-label text-label-md border border-light-outline-variant hover:border-light-primary">Fiqih Muamalah</button>
+              <button type="button" onclick="filterKajian('akhlak', this)" class="kajian-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface-variant font-label text-label-md border border-light-outline-variant hover:border-light-primary">Tasawuf &amp; Akhlak</button>
+            </div>
+            <span id="kajian-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan 4 agenda terdekat</span>
+          </div>
+
+          <!-- Tampilan Kartu Kajian -->
+          <div id="kajian-cards-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Kartu 1 -->
+            <article data-kajian-cat="tafsir" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="kajian-item bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Tafsir &amp; Hadits</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">28 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">Tadabbur Surah Al-Hujurat: Etika Akademik &amp; Tabayyun</h3>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Masjid Agung Al-Madani</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">08:30 – 10:30 WIB</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Prof. Dr. KH. Ahmad Fauzi</span>
+              </footer>
+            </article>
+
+            <!-- Kartu 2 -->
+            <article data-kajian-cat="fiqih" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="kajian-item bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Fiqih Muamalah</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">29 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">Ekonomi Syariah &amp; Akad Digital Kontemporer</h3>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Auditorium Ibn Khaldun</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">13:00 – 15:00 WIB</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Ust. Dr. H. Ridwan Kamil</span>
+              </footer>
+            </article>
+
+            <!-- Kartu 3 -->
+            <article data-kajian-cat="akhlak" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="kajian-item bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Tasawuf &amp; Akhlak</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">31 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">Muhasabah Akhir Tahun: Menata Niat Menuntut Ilmu</h3>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Aula Utama Fakultas Ushuluddin</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">19:30 – 21:00 WIB</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Nyai Hj. Siti Aminah, M.A.</span>
+              </footer>
+            </article>
+
+            <!-- Kartu 4 -->
+            <article data-kajian-cat="tafsir" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="kajian-item bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Tafsir &amp; Hadits</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">02 Jan 2027</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">Syarah Kitab Riyadhus Shalihin: Bab Keutamaan Ilmu</h3>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Masjid Agung Al-Madani</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">05:30 – 06:45 WIB</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Dr. H. Yusuf Mansyur, Lc.</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Tampilan Tabel Kajian (Hidden by default) -->
+          <div id="kajian-table-view" hidden data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Tema Kajian</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Penceramah</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Lokasi</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Tanggal &amp; Waktu</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr data-kajian-cat="tafsir" class="kajian-row hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tadabbur Surah Al-Hujurat: Etika Akademik</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Prof. Dr. KH. Ahmad Fauzi</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Masjid Agung Al-Madani</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">28 Des 2026 • 08:30 WIB</span></td>
+                </tr>
+                <tr data-kajian-cat="fiqih" class="kajian-row hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ekonomi Syariah &amp; Akad Digital Kontemporer</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Ust. Dr. H. Ridwan Kamil</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Auditorium Ibn Khaldun</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">29 Des 2026 • 13:00 WIB</span></td>
+                </tr>
+                <tr data-kajian-cat="akhlak" class="kajian-row hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Muhasabah Akhir Tahun: Menata Niat Menuntut Ilmu</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Nyai Hj. Siti Aminah, M.A.</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Aula Utama Fakultas Ushuluddin</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">31 Des 2026 • 19:30 WIB</span></td>
+                </tr>
+                <tr data-kajian-cat="tafsir" class="kajian-row hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Syarah Kitab Riyadhus Shalihin: Bab Keutamaan Ilmu</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Dr. H. Yusuf Mansyur, Lc.</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Masjid Agung Al-Madani</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">02 Jan 2027 • 05:30 WIB</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Lengkap dengan Kontak Kampus & Medsos -->
+    <footer class="bg-light-on-primary-container text-light-on-primary border-t-4 border-brand-gold">
+      <div class="max-w-[1240px] mx-auto px-page-margin-mobile lg:px-page-margin py-section-mobile lg:py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center border border-brand-gold">
+              <span class="material-symbols-outlined text-light-on-primary text-[22px]" aria-hidden="true">mosque</span>
+            </div>
+            <span class="font-headline text-headline-md text-light-on-primary">Universitas Islam Madani</span>
+          </div>
+          <p class="font-body text-body-md text-light-primary-container max-w-sm text-pretty">
+            Mencetak generasi cendekiawan muslim yang unggul dalam ilmu pengetahuan, teknologi, serta berpegang teguh pada nilai-nilai akhlakul karimah.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-primary border-b border-light-primary pb-gutter-xs">Kontak Kampus</h3>
+          <div class="flex items-start gap-gutter-sm text-light-primary-container">
+            <span class="material-symbols-outlined text-[18px] mt-0.5 text-brand-gold" aria-hidden="true">location_on</span>
+            <span class="font-body text-body-sm">Jl. Cendekia Madani No. 99, Sleman, D.I. Yogyakarta 55281</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm text-light-primary-container">
+            <span class="material-symbols-outlined text-[18px] text-brand-gold" aria-hidden="true">call</span>
+            <span class="font-mono text-mono-sm tabular-nums">(0274) 550-1299</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm text-light-primary-container">
+            <span class="material-symbols-outlined text-[18px] text-brand-gold" aria-hidden="true">mail</span>
+            <span class="font-body text-body-sm">humas@uimadani.ac.id</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-primary border-b border-light-primary pb-gutter-xs">Media Sosial</h3>
+          <p class="font-body text-body-sm text-light-primary-container">Ikuti informasi kajian dan kegiatan resmi kami:</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#ig" aria-label="Instagram Universitas Islam Madani" class="w-10 h-10 rounded-full bg-light-primary flex items-center justify-center border border-brand-gold hover:bg-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="#yt" aria-label="YouTube Universitas Islam Madani" class="w-10 h-10 rounded-full bg-light-primary flex items-center justify-center border border-brand-gold hover:bg-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+            </a>
+            <a href="#web" aria-label="Portal E-Learning" class="w-10 h-10 rounded-full bg-light-primary flex items-center justify-center border border-brand-gold hover:bg-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-light-primary py-gutter-md px-page-margin-mobile lg:px-page-margin">
+        <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-primary-container">
+          <span class="font-body text-body-sm">&copy; 2026 Universitas Islam Madani. Hak Cipta Dilindungi.</span>
+          <span class="font-body text-body-sm">Akreditasi Unggul BAN-PT</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Login Ringkas -->
+    <div id="login-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/60 flex items-center justify-center p-gutter-md">
+      <div class="bg-light-surface border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Masuk Portal Akademik</h2>
+          <button type="button" onclick="toggleLoginModal(false)" aria-label="Tutup dialog" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="event.preventDefault(); toggleLoginModal(false);" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-md text-light-on-surface">Email / NIP / NIM</label>
+            <input id="login-email" type="text" placeholder="admin@uimadani.ac.id" class="rounded border-light-outline-variant bg-light-surface-container-low text-body-md focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-pass" class="font-label text-label-md text-light-on-surface">Kata Sandi</label>
+            <input id="login-pass" type="password" placeholder="••••••••" class="rounded border-light-outline-variant bg-light-surface-container-low text-body-md focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <button type="submit" class="w-full bg-light-primary text-light-on-primary py-gutter-sm rounded font-label text-label-lg hover:bg-light-on-primary-container transition-colors">Masuk ke Dashboard</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const heroSlides = [
+      {
+        img: "../../images/hero_campus_1.jpg",
+        alt: "Suasana pelataran kampus Universitas Islam Madani di pagi hari",
+        counter: "01 / 02",
+        title: "Memadukan Kedalaman Tradisi Islam & Inovasi Sains Modern",
+        desc: "Pusat keunggulan pendidikan tinggi keagamaan yang melahirkan cendekiawan berintegritas moral dan berdaya saing global."
+      },
+      {
+        img: "../../images/hero_campus_2.jpg",
+        alt: "Kegiatan diskusi ilmiah mahasiswa di perpustakaan Universitas Islam Madani",
+        counter: "02 / 02",
+        title: "Ekosistem Riset Kolaboratif & Kajian Turats Nusantara",
+        desc: "Didukung fasilitas perpustakaan digital modern dan bimbingan ulama serta akademisi terkemuka."
+      }
+    ];
+    let currentSlide = 0;
+
+    function renderSlide() {
+      const s = heroSlides[currentSlide];
+      document.getElementById("hero-slide-img").src = s.img;
+      document.getElementById("hero-slide-img").alt = s.alt;
+      document.getElementById("hero-slide-counter").textContent = s.counter;
+      document.getElementById("hero-slide-title").textContent = s.title;
+      document.getElementById("hero-slide-desc").textContent = s.desc;
+    }
+
+    function nextHeroSlide() {
+      currentSlide = (currentSlide + 1) % heroSlides.length;
+      renderSlide();
+    }
+
+    function prevHeroSlide() {
+      currentSlide = (currentSlide - 1 + heroSlides.length) % heroSlides.length;
+      renderSlide();
+    }
+
+    function setKajianView(mode) {
+      const cards = document.getElementById("kajian-cards-view");
+      const table = document.getElementById("kajian-table-view");
+      const btnCard = document.getElementById("btn-view-card");
+      const btnTable = document.getElementById("btn-view-table");
+      if (mode === "card") {
+        cards.removeAttribute("hidden");
+        table.setAttribute("hidden", "");
+        btnCard.className = "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors";
+        btnTable.className = "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors";
+      } else {
+        cards.setAttribute("hidden", "");
+        table.removeAttribute("hidden");
+        btnTable.className = "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors";
+        btnCard.className = "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors";
+      }
+    }
+
+    function filterKajian(cat, btnEl) {
+      document.querySelectorAll(".kajian-filter-btn").forEach(b => {
+        b.className = "kajian-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface-variant font-label text-label-md border border-light-outline-variant hover:border-light-primary";
+      });
+      btnEl.className = "kajian-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md border border-light-primary";
+
+      let visibleCount = 0;
+      document.querySelectorAll(".kajian-item").forEach(item => {
+        if (cat === "semua" || item.dataset.kajianCat === cat) {
+          item.removeAttribute("hidden");
+          visibleCount++;
+        } else {
+          item.setAttribute("hidden", "");
+        }
+      });
+      document.querySelectorAll(".kajian-row").forEach(row => {
+        if (cat === "semua" || row.dataset.kajianCat === cat) {
+          row.removeAttribute("hidden");
+        } else {
+          row.setAttribute("hidden", "");
+        }
+      });
+      document.getElementById("kajian-count-label").textContent = "Menampilkan " + visibleCount + " agenda terdekat";
+    }
+
+    function filterInfo(type, btnEl) {
+      document.querySelectorAll(".info-filter-btn").forEach(b => {
+        b.className = "info-filter-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors";
+      });
+      btnEl.className = "info-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors";
+
+      document.querySelectorAll(".info-card").forEach(card => {
+        if (type === "semua" || card.dataset.infoType === type) {
+          card.removeAttribute("hidden");
+        } else {
+          card.setAttribute("hidden", "");
+        }
+      });
+    }
+
+    function toggleLoginModal(open) {
+      const m = document.getElementById("login-modal");
+      if (open) m.removeAttribute("hidden");
+      else m.setAttribute("hidden", "");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Madani Academic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-light-outline-variant pb-gutter-lg">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-gutter-sm">Badge</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Penanda status publikasi, kategori kajian, dan badge penceramah dengan kontras tinggi.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">status &amp; kategori</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Digunakan untuk badge penceramah pada Agenda Kajian serta status konten pada Dashboard Admin.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-status -->
+      <span
+        data-component-id="badge-status"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full border border-brand-gold"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Penceramah Utama</span>
+      </span>
+
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Terbit</span>
+      </span>
+
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-[24px] h-6 bg-light-primary text-light-on-primary px-gutter-xs rounded-full tabular-nums"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">12</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

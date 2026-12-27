@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Universitas Islam Madani</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface-container-low">
+
+    <!-- Sidebar Navigasi Admin -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen flex-col justify-between">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center border border-brand-gold shrink-0">
+            <span class="material-symbols-outlined text-light-on-primary text-[20px]" aria-hidden="true">mosque</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">Admin Portal UIM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Sistem Konten</span>
+          </div>
+        </div>
+
+        <!-- Menu Sidebar -->
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
+          <button type="button" onclick="switchAdminTab('berita', this)" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+              <span>Berita</span>
+            </span>
+            <span class="font-mono text-mono-sm bg-gold-soft text-on-gold-soft px-gutter-xs rounded-full tabular-nums">12</span>
+          </button>
+
+          <button type="button" onclick="switchAdminTab('pengumuman', this)" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              <span>Pengumuman</span>
+            </span>
+            <span class="font-mono text-mono-sm bg-light-surface-container-high text-light-on-surface px-gutter-xs rounded-full tabular-nums">8</span>
+          </button>
+
+          <button type="button" onclick="switchAdminTab('kajian', this)" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+              <span>Agenda Kajian</span>
+            </span>
+            <span class="font-mono text-mono-sm bg-light-surface-container-high text-light-on-surface px-gutter-xs rounded-full tabular-nums">15</span>
+          </button>
+
+          <button type="button" onclick="switchAdminTab('user', this)" class="admin-nav-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span>Manajemen User</span>
+            </span>
+            <span class="font-mono text-mono-sm bg-light-surface-container-high text-light-on-surface px-gutter-xs rounded-full tabular-nums">6</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Admin Profile Footer -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">AF</div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Ahmad Farhan</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Super Admin</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col min-w-0">
+          <h1 id="admin-page-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface leading-tight">Manajemen Berita Kampus</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kelola publikasi artikel, dokumentasi kegiatan, dan arsip berita portal.</span>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          onclick="openCrudModal('Tambah Data Baru')"
+          class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded border border-light-primary hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Tambah Data</span>
+        </button>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Ringkasan Statistik Ringkas -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Berita Terbit</span>
+            <span class="font-headline text-headline-lg text-light-primary tabular-nums">128</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pengumuman Aktif</span>
+            <span class="font-headline text-headline-lg text-light-tertiary tabular-nums">14</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Agenda Kajian Bulan Ini</span>
+            <span class="font-headline text-headline-lg text-light-primary tabular-nums">15</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pengelola Terdaftar</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">6</span>
+          </div>
+        </section>
+
+        <!-- Toolbar Pencarian & Filter Tabel -->
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="relative w-full md:w-80">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="text" placeholder="Cari judul, penceramah, atau penulis..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <select aria-label="Filter status" class="rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-md py-gutter-xs px-gutter-md focus:border-light-primary focus:ring-light-primary">
+              <option>Semua Status</option>
+              <option>Terbit</option>
+              <option>Draf</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabel Data CRUD -->
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                <tr id="crud-table-head">
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Judul Berita</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Kategori</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Tanggal</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Status</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="crud-table-body" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wisuda Angkatan XXIV Kukuhkan 1.240 Sarjana</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Akademik</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">24 Des 2026</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Terbit</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openCrudModal('Edit Berita')" aria-label="Edit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary hover:bg-light-primary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error hover:bg-light-error-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hibah Riset Integrasi Sains &amp; Al-Qur&rsquo;an 2027</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Riset &amp; Inovasi</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">21 Des 2026</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Terbit</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openCrudModal('Edit Berita')" aria-label="Edit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary hover:bg-light-primary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error hover:bg-light-error-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Peresmian Pusat Studi Turats &amp; Manuskrip</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Keagamaan</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18 Des 2026</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Terbit</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openCrudModal('Edit Berita')" aria-label="Edit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary hover:bg-light-primary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error hover:bg-light-error-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Simposium Internasional Moderasi Beragama</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Internasional</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15 Des 2026</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Draf</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" onclick="openCrudModal('Edit Berita')" aria-label="Edit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary hover:bg-light-primary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error hover:bg-light-error-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Paginasi -->
+          <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan 1–4 dari 12 data</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Halaman sebelumnya" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container">&laquo;</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container tabular-nums">2</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container tabular-nums">3</button>
+              <button type="button" aria-label="Halaman berikutnya" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container">&raquo;</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Modal Tambah / Edit Data -->
+    <div id="crud-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/60 flex items-center justify-center p-gutter-md">
+      <div class="bg-light-surface border border-light-outline-variant rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 id="crud-modal-title" class="font-headline text-headline-md text-light-on-surface">Tambah Data Baru</h2>
+          <button type="button" onclick="closeCrudModal()" aria-label="Tutup dialog" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="event.preventDefault(); closeCrudModal();" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="crud-title-input" class="font-label text-label-md text-light-on-surface">Judul / Nama Item</label>
+            <input id="crud-title-input" type="text" placeholder="Masukkan judul konten..." class="rounded border-light-outline-variant bg-light-surface-container-low text-body-md focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="crud-cat-input" class="font-label text-label-md text-light-on-surface">Kategori</label>
+              <select id="crud-cat-input" class="rounded border-light-outline-variant bg-light-surface-container-low text-body-md focus:border-light-primary focus:ring-light-primary">
+                <option>Akademik</option>
+                <option>Keagamaan</option>
+                <option>Riset &amp; Inovasi</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="crud-status-input" class="font-label text-label-md text-light-on-surface">Status</label>
+              <select id="crud-status-input" class="rounded border-light-outline-variant bg-light-surface-container-low text-body-md focus:border-light-primary focus:ring-light-primary">
+                <option>Terbit</option>
+                <option>Draf</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+            <button type="button" onclick="closeCrudModal()" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-label text-label-lg">Batal</button>
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const tabConfig = {
+      berita: { title: "Manajemen Berita Kampus", cols: ["Judul Berita", "Kategori", "Tanggal", "Status", "Aksi"] },
+      pengumuman: { title: "Manajemen Pengumuman Resmi", cols: ["Judul Pengumuman", "Target", "Batas Waktu", "Status", "Aksi"] },
+      kajian: { title: "Manajemen Agenda Kajian Keagamaan", cols: ["Tema Kajian", "Penceramah", "Tanggal & Lokasi", "Status", "Aksi"] },
+      user: { title: "Manajemen User & Hak Akses", cols: ["Nama Pengguna", "Peran", "Terakhir Aktif", "Status", "Aksi"] }
+    };
+
+    function switchAdminTab(tab, btnEl) {
+      document.querySelectorAll(".admin-nav-btn").forEach(b => {
+        b.className = "admin-nav-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors";
+      });
+      btnEl.className = "admin-nav-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors";
+      document.getElementById("admin-page-title").textContent = tabConfig[tab].title;
+    }
+
+    function openCrudModal(title) {
+      document.getElementById("crud-modal-title").textContent = title;
+      document.getElementById("crud-modal").removeAttribute("hidden");
+    }
+
+    function closeCrudModal() {
+      document.getElementById("crud-modal").setAttribute("hidden", "");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin Mobile — Universitas Islam Madani</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface-container-low">
+
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="document.getElementById('m-admin-sidebar').toggleAttribute('hidden')" aria-label="Buka sidebar admin" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">Admin Portal UIM</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Manajemen Berita</span>
+        </div>
+      </div>
+
+      <button type="button" class="inline-flex items-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs rounded font-label text-label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        <span>Tambah</span>
+      </button>
+    </header>
+
+    <!-- Collapsible Sidebar Drawer -->
+    <nav id="m-admin-sidebar" hidden aria-label="Navigasi Admin Mobile" class="bg-light-surface border-b border-light-outline-variant px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#berita" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">
+        <span>Berita</span>
+        <span class="font-mono text-mono-sm tabular-nums">12</span>
+      </a>
+      <a href="#pengumuman" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface font-label text-label-md">
+        <span>Pengumuman</span>
+        <span class="font-mono text-mono-sm tabular-nums">8</span>
+      </a>
+      <a href="#kajian" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface font-label text-label-md">
+        <span>Agenda Kajian</span>
+        <span class="font-mono text-mono-sm tabular-nums">15</span>
+      </a>
+      <a href="#user" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface font-label text-label-md">
+        <span>Manajemen User</span>
+        <span class="font-mono text-mono-sm tabular-nums">6</span>
+      </a>
+    </nav>
+
+    <main class="p-page-margin-mobile flex flex-col gap-gutter-md">
+
+      <!-- Ringkasan 2x2 -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Berita</span>
+          <span class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">128</span>
+        </div>
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Kajian</span>
+          <span class="font-headline text-headline-lg-mobile text-light-tertiary tabular-nums">15</span>
+        </div>
+      </div>
+
+      <!-- Pencarian -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="text" placeholder="Cari data..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded border-light-outline-variant bg-light-surface font-body text-body-md">
+      </div>
+
+      <!-- Daftar Data CRUD Responsif -->
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Terbit</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">24 Des 2026</span>
+          </div>
+          <h2 class="font-title text-title-md text-light-on-surface">Wisuda Angkatan XXIV Kukuhkan 1.240 Sarjana</h2>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Akademik</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm">Edit</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error font-label text-label-sm">Hapus</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-gutter-xs rounded-full">Terbit</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">21 Des 2026</span>
+          </div>
+          <h2 class="font-title text-title-md text-light-on-surface">Hibah Riset Integrasi Sains &amp; Al-Qur&rsquo;an 2027</h2>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Riset &amp; Inovasi</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm">Edit</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error font-label text-label-sm">Hapus</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-gold-soft text-on-gold-soft px-gutter-sm py-gutter-xs rounded-full">Draf</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15 Des 2026</span>
+          </div>
+          <h2 class="font-title text-title-md text-light-on-surface">Simposium Internasional Moderasi Beragama</h2>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Internasional</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-primary font-label text-label-sm">Edit</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-error-container text-error font-label text-label-sm">Hapus</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Paginasi Mobile -->
+      <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Hal 1 dari 3</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">1</button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md tabular-nums">2</button>
+          <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md tabular-nums">3</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>
