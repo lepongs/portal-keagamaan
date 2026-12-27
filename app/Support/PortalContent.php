@@ -152,9 +152,9 @@ class PortalContent
             ->when($kategori !== '', fn ($query) => $query->where('category', $categoryName ?? ''))
             ->when($status !== '', fn ($query) => $query->where('status', $status))
             ->when($q !== '', fn ($query) => $query->where(function ($query) use ($q) {
-                $query->where('speaker', 'like', "%{$q}%")
-                    ->orWhere('title', 'like', "%{$q}%")
-                    ->orWhere('location', 'like', "%{$q}%");
+                $query->whereLike('speaker', "%{$q}%")
+                    ->orWhereLike('title', "%{$q}%")
+                    ->orWhereLike('location', "%{$q}%");
             }))
             ->orderBy('event_date')
             ->paginate($perPage)

@@ -22,9 +22,9 @@ class ReligiousEventController extends Controller
             ->when($kategori !== '', fn ($query) => $query->where('category', $kategori))
             ->when($status !== '', fn ($query) => $query->where('status', $status))
             ->when($q !== '', fn ($query) => $query->where(function ($query) use ($q) {
-                $query->where('title', 'like', "%{$q}%")
-                    ->orWhere('speaker', 'like', "%{$q}%")
-                    ->orWhere('location', 'like', "%{$q}%");
+                $query->whereLike('title', "%{$q}%")
+                    ->orWhereLike('speaker', "%{$q}%")
+                    ->orWhereLike('location', "%{$q}%");
             }))
             ->orderBy('event_date')
             ->paginate(10)

@@ -19,8 +19,8 @@ class NewsController extends Controller
 
         $items = News::with(['category', 'author'])
             ->when($q !== '', fn ($query) => $query->where(function ($query) use ($q) {
-                $query->where('title', 'like', "%{$q}%")
-                    ->orWhere('content', 'like', "%{$q}%");
+                $query->whereLike('title', "%{$q}%")
+                    ->orWhereLike('content', "%{$q}%");
             }))
             ->latest()
             ->paginate(10)

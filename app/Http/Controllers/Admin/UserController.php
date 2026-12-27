@@ -17,8 +17,8 @@ class UserController extends Controller
 
         $items = User::query()
             ->when($q !== '', fn ($query) => $query->where(function ($query) use ($q) {
-                $query->where('name', 'like', "%{$q}%")
-                    ->orWhere('email', 'like', "%{$q}%");
+                $query->whereLike('name', "%{$q}%")
+                    ->orWhereLike('email', "%{$q}%");
             }))
             ->latest()
             ->paginate(10)

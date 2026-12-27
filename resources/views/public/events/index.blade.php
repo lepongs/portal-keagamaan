@@ -26,7 +26,7 @@
                     <label for="agenda-q" class="font-label text-label-md text-light-on-surface">Cari Penceramah / Tema Kajian</label>
                     <div class="relative">
                         <x-ui.icon name="search" class="absolute left-gutter-md top-1/2 -translate-y-1/2 text-light-outline text-[18px]" />
-                        <input id="agenda-q" name="q" type="search" value="{{ $q }}" placeholder="Contoh: Prof. Ahmad Fauzi, Fiqih"
+                        <input id="agenda-q" name="q" type="search" value="{{ $q }}" placeholder="Contoh: Ahmad Fauzi, Fiqih"
                             class="w-full rounded border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
                     </div>
                 </div>

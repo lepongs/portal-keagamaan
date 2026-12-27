@@ -90,4 +90,40 @@ class ReligiousEventTest extends TestCase
         $this->assertDatabaseHas('religious_events', ['slug' => 'majelis-dhuha-berkah']);
         $this->assertDatabaseHas('religious_events', ['slug' => 'majelis-dhuha-berkah-2']);
     }
+
+    public function test_pencarian_agenda_kajian_publik_dan_admin_tidak_peka_huruf_besar_kecil(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        ReligiousEvent::create([
+            'title' => 'Fiqih Muamalah Kontemporer',
+            'speaker' => 'Prof. Dr. KH. Ahmad Fauzi, M.Ag.',
+            'event_date' => '2027-04-01 08:30:00',
+            'location' => 'Masjid Agung Al-Madani',
+            'description' => 'Kajian hukum transaksi modern.',
+            'category' => 'Fiqih Muamalah',
+            'status' => 'akan_datang',
+        ]);
+
+        ReligiousEvent::create([
+            'title' => 'Tasawuf & Tazkiyatun Nafs',
+            'speaker' => 'Nyai Hj. Siti Aminah, M.A.',
+            'event_date' => '2027-04-02 19:30:00',
+            'location' => 'Aula Fakultas Ushuluddin',
+            'description' => 'Majelis penyucian hati.',
+            'category' => 'Tasawuf & Akhlak',
+            'status' => 'akan_datang',
+        ]);
+
+        $this->get('/agenda-kajian?q=ahmad+fauzi')
+            ->assertOk()
+            ->assertSee('Fiqih Muamalah Kontemporer')
+            ->assertDontSee('Tasawuf &amp; Tazkiyatun Nafs', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.events.index', ['q' => 'fiqih']))
+            ->assertOk()
+            ->assertSee('Fiqih Muamalah Kontemporer')
+            ->assertDontSee('Tasawuf &amp; Tazkiyatun Nafs', false);
+    }
 }
