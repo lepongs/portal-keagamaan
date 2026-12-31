@@ -4,7 +4,7 @@
         <a href="{{ route('admin.announcements.index') }}" class="font-label text-label-md text-light-primary hover:underline">&larr; Kembali</a>
     </div>
 
-    <form method="POST" action="{{ route('admin.announcements.update', $announcement) }}" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+    <form method="POST" action="{{ route('admin.announcements.update', $announcement) }}" enctype="multipart/form-data" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
         @csrf
         @method('PUT')
         <x-admin.announcement-form :announcement="$announcement" />

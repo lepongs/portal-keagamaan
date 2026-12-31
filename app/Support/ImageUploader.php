@@ -26,7 +26,9 @@ class ImageUploader
             return null;
         }
 
-        return $file->store($directory, self::disk());
+        $path = $file->store($directory, self::disk());
+
+        return is_string($path) ? $path : null;
     }
 
     public static function delete(?string $path): void

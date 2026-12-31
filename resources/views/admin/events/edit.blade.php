@@ -4,7 +4,7 @@
         <a href="{{ route('admin.events.index') }}" class="font-label text-label-md text-light-primary hover:underline">&larr; Kembali</a>
     </div>
 
-    <form method="POST" action="{{ route('admin.events.update', $event) }}" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+    <form method="POST" action="{{ route('admin.events.update', $event) }}" enctype="multipart/form-data" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
         @csrf
         @method('PUT')
         <x-admin.event-form :event="$event" :categories="$categories" :statuses="$statuses" />

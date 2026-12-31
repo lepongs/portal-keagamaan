@@ -15,6 +15,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
                 <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+                    @if (! empty($item['image']))
+                        <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}" class="w-full h-56 sm:h-72 lg:h-96 object-cover rounded-lg border border-light-outline-variant">
+                    @endif
+
                     <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
                         <div class="flex flex-wrap items-center gap-gutter-sm">
                             <x-ui.badge variant="gold">{{ $item['category'] }}</x-ui.badge>

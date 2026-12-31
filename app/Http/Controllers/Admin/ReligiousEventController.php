@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ReligiousEventRequest;
 use App\Models\ReligiousEvent;
+use App\Support\ImageUploader;
 use App\Support\PortalData;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -50,7 +51,12 @@ class ReligiousEventController extends Controller
 
     public function store(ReligiousEventRequest $request): RedirectResponse
     {
-        ReligiousEvent::create($request->validated());
+        $data = $request->validated();
+        $data['image'] = $request->hasFile('image')
+            ? ImageUploader::store($request->file('image'), 'events')
+            : null;
+
+        ReligiousEvent::create($data);
 
         return redirect()->route('admin.events.index')->with('status', 'Agenda kajian berhasil ditambahkan.');
     }
@@ -66,13 +72,23 @@ class ReligiousEventController extends Controller
 
     public function update(ReligiousEventRequest $request, ReligiousEvent $event): RedirectResponse
     {
-        $event->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            ImageUploader::delete($event->image);
+            $data['image'] = ImageUploader::store($request->file('image'), 'events');
+        } else {
+            unset($data['image']);
+        }
+
+        $event->update($data);
 
         return redirect()->route('admin.events.index')->with('status', 'Agenda kajian berhasil diperbarui.');
     }
 
     public function destroy(ReligiousEvent $event): RedirectResponse
     {
+        ImageUploader::delete($event->image);
         $event->delete();
 
         return redirect()->route('admin.events.index')->with('status', 'Agenda kajian berhasil dihapus.');

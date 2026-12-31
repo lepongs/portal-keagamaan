@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\ReligiousEvent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ReligiousEventTest extends TestCase
@@ -125,5 +127,41 @@ class ReligiousEventTest extends TestCase
             ->assertOk()
             ->assertSee('Fiqih Muamalah Kontemporer')
             ->assertDontSee('Tasawuf &amp; Tazkiyatun Nafs', false);
+    }
+
+    public function test_admin_dapat_mengunggah_dan_menghapus_gambar_agenda_kajian(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->post(route('admin.events.store'), [
+                'title' => 'Tabligh Akbar Ramadhan',
+                'speaker' => 'Prof. Dr. KH. Ahmad Fauzi, M.Ag.',
+                'event_date' => '2027-05-01 08:30:00',
+                'location' => 'Masjid Agung Al-Madani',
+                'image' => UploadedFile::fake()->image('poster-kajian.jpg'),
+                'description' => 'Tabligh akbar menyambut bulan suci Ramadhan bersama seluruh civitas akademika.',
+                'category' => 'Tabligh Akbar',
+                'status' => 'akan_datang',
+            ])
+            ->assertRedirect(route('admin.events.index'));
+
+        $event = ReligiousEvent::firstWhere('slug', 'tabligh-akbar-ramadhan');
+
+        $this->assertNotNull($event);
+        $this->assertNotNull($event->image);
+        Storage::disk('public')->assertExists($event->image);
+
+        $this->get('/agenda-kajian/'.$event->slug)
+            ->assertOk()
+            ->assertSee($event->image);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.events.destroy', $event))
+            ->assertRedirect(route('admin.events.index'));
+
+        Storage::disk('public')->assertMissing($event->image);
     }
 }

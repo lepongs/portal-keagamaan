@@ -7,6 +7,8 @@ use App\Models\News;
 use App\Models\ReligiousEvent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AnnouncementAndPaginationTest extends TestCase
@@ -113,5 +115,37 @@ class AnnouncementAndPaginationTest extends TestCase
             ->assertOk()
             ->assertSee('Tabligh Akbar Khusus Mahasiswa')
             ->assertDontSee('Majelis Dhuha Pagi');
+    }
+
+    public function test_editor_dapat_mengunggah_dan_menghapus_gambar_pengumuman(): void
+    {
+        Storage::fake('public');
+
+        $editor = User::factory()->editor()->create();
+
+        $this->actingAs($editor)
+            ->post(route('admin.announcements.store'), [
+                'title' => 'Pengumuman Beasiswa Tahfidz',
+                'content' => 'Pendaftaran beasiswa dibuka mulai 10 Januari 2027 untuk seluruh mahasiswa.',
+                'image' => UploadedFile::fake()->image('pengumuman.jpg'),
+                'is_active' => true,
+            ])
+            ->assertRedirect(route('admin.announcements.index'));
+
+        $announcement = Announcement::firstWhere('slug', 'pengumuman-beasiswa-tahfidz');
+
+        $this->assertNotNull($announcement);
+        $this->assertNotNull($announcement->image);
+        Storage::disk('public')->assertExists($announcement->image);
+
+        $this->get('/pengumuman/'.$announcement->slug)
+            ->assertOk()
+            ->assertSee($announcement->image);
+
+        $this->actingAs($editor)
+            ->delete(route('admin.announcements.destroy', $announcement))
+            ->assertRedirect(route('admin.announcements.index'));
+
+        Storage::disk('public')->assertMissing($announcement->image);
     }
 }

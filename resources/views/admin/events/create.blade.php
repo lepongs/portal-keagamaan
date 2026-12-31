@@ -4,7 +4,7 @@
         <a href="{{ route('admin.events.index') }}" class="font-label text-label-md text-light-primary hover:underline">&larr; Kembali</a>
     </div>
 
-    <form method="POST" action="{{ route('admin.events.store') }}" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+    <form method="POST" action="{{ route('admin.events.store') }}" enctype="multipart/form-data" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
         @csrf
         <x-admin.event-form :categories="$categories" :statuses="$statuses" />
         <div class="flex justify-end">

@@ -20,6 +20,20 @@
         @error('content') <span class="font-body text-body-sm text-error">{{ $message }}</span> @enderror
     </div>
 
+    <div class="flex flex-col gap-gutter-xs">
+        <label for="image" class="font-label text-label-md text-light-on-surface">Gambar Utama (JPG/PNG/WebP, maks. 2 MB)</label>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+            class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm">
+        @error('image') <span class="font-body text-body-sm text-error">{{ $message }}</span> @enderror
+        @if ($announcement?->image)
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                <img src="{{ \App\Support\ImageUploader::url($announcement->image) }}" alt="{{ $announcement->title }}"
+                    class="w-24 h-16 object-cover rounded border border-light-outline-variant shrink-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant break-all">Gambar saat ini: {{ \App\Support\ImageUploader::url($announcement->image) }}</span>
+            </div>
+        @endif
+    </div>
+
     <input type="hidden" name="is_active" value="0">
     <label class="inline-flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface">
         <input type="checkbox" name="is_active" value="1" @checked($isActive) class="rounded border-light-outline-variant text-light-primary">

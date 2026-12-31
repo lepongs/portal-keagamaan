@@ -71,7 +71,7 @@ return [
             'endpoint' => env('SUPABASE_STORAGE_ENDPOINT'),
             'use_path_style_endpoint' => true,
             'visibility' => 'public',
-            'throw' => false,
+            'throw' => true,
             'report' => false,
         ],
 
@@ -79,7 +79,8 @@ return [
 
     'supabase_ready' => filled(env('SUPABASE_STORAGE_KEY'))
         && filled(env('SUPABASE_STORAGE_SECRET'))
-        && filled(env('SUPABASE_STORAGE_URL')),
+        && filled(env('SUPABASE_STORAGE_URL'))
+        && filled(env('SUPABASE_STORAGE_ENDPOINT')),
 
     /*
     |--------------------------------------------------------------------------

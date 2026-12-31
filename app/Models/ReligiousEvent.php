@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'slug', 'speaker', 'event_date', 'location', 'description', 'category', 'status'])]
+#[Fillable(['title', 'slug', 'speaker', 'event_date', 'location', 'image', 'description', 'category', 'status'])]
 class ReligiousEvent extends Model
 {
     /** @use HasFactory<ReligiousEventFactory> */
