@@ -1,58 +1,176 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Universitas Islam Madani (UIM)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Portal Universitas Berbasis Keagamaan** yang dibangun dengan **Laravel 13** untuk menyajikan informasi akademik dan dakwah kampus secara publik, dilengkapi **Dashboard Admin** untuk pengelolaan berita, pengumuman, agenda kajian keagamaan, dan pengguna berbasis peran (*role-based access control*).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Halaman Publik
+- **Beranda** (`/`) — Hero slider, sambutan/amanat Rektor, informasi berita & pengumuman terkini, dan sorotan agenda kajian keagamaan.
+- **Berita Kampus** (`/berita`, `/berita/{slug}`) — Daftar berita dengan filter kategori, paginasi, gambar utama, dan URL slug unik.
+- **Pengumuman** (`/pengumuman`, `/pengumuman/{slug}`) — Daftar pengumuman aktif dengan paginasi, gambar/banner, dan halaman detail.
+- **Agenda Kajian Keagamaan** (`/agenda-kajian`, `/agenda-kajian/{slug}`) — Modul khusus jadwal kajian dengan:
+  - Pencarian penceramah, judul, atau lokasi (*case-insensitive* via `whereLike` / `ILIKE` di PostgreSQL).
+  - Filter kategori (*Kajian Rutin, Tabligh Akbar, Majelis Dhuha, Tafsir & Hadits, Fiqih Muamalah, Tasawuf & Akhlak*) dan status (*Akan Datang, Berlangsung, Selesai*).
+  - Tampilan kartu dan tabel (interaktif dengan Alpine.js) serta dukungan gambar/poster kajian.
+- **Profil Universitas** (`/profil`) — Visi & misi keagamaan, program studi, dan fasilitas kampus.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Dashboard Admin (`/admin`)
+- Autentikasi login/logout (`/login`, `/logout`).
+- **CRUD Berita** (`/admin/news`) — Lengkap dengan kategori, slug unik otomatis, pencarian, dan unggah gambar.
+- **CRUD Pengumuman** (`/admin/announcements`) — Status aktif/nonaktif, pencarian, dan unggah gambar.
+- **CRUD Agenda Kajian** (`/admin/events`) — Penceramah, tanggal & waktu, lokasi, kategori, status, pencarian, dan unggah gambar/poster.
+- **Manajemen Pengguna** (`/admin/users`) — Pengelolaan akun dan penetapan role (`admin` / `editor`).
 
-## Learning Laravel
+### Hak Akses (Role)
+| Role | Akses |
+|---|---|
+| **Admin** | Akses penuh ke seluruh modul dashboard, termasuk Manajemen Pengguna (`/admin/users`). |
+| **Editor** | Dapat mengelola Berita, Pengumuman, dan Agenda Kajian. Akses ke `/admin/users` ditolak (`HTTP 403`). |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech Stack
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Backend:** PHP 8.3+, Laravel 13
+- **Frontend:** Blade Components, Tailwind CSS v4, Alpine.js 3, Vite 7
+- **Database:** SQLite (pengembangan lokal/test) & PostgreSQL (Supabase)
+- **Penyimpanan Gambar:** Laravel `public` disk (fallback lokal) & **Supabase Storage** (S3-compatible via `league/flysystem-aws-s3-v3`)
+- **Deployment:** Vercel Container Runtime menggunakan Docker (`Dockerfile.vercel`) dengan **FrankenPHP / Caddy**
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Struktur Database
 
-```bash
-composer require laravel/boost --dev
+Lima tabel utama:
+1. `users` — akun pengguna dan kolom `role` (`admin` / `editor`).
+2. `categories` — kategori berita (`name`, `slug`).
+3. `news` — artikel berita (`title`, `slug`, `content`, `image`, `category_id`, `user_id`).
+4. `announcements` — pengumuman (`title`, `slug`, `content`, `image`, `is_active`).
+5. `religious_events` — agenda kajian (`title`, `slug`, `speaker`, `event_date`, `location`, `image`, `description`, `category`, `status`).
 
-php artisan boost:install
+> Jika database belum dimigrasi atau masih kosong, halaman publik otomatis menggunakan data demo dari `App\Support\PortalData` sebagai fallback.
+
+---
+
+## Struktur Direktori Penting
+
+```text
+portal-keagamaan/
+├── app/
+│   ├── Http/Controllers/Admin/   # Controller CRUD dashboard admin
+│   ├── Http/Controllers/Portal/  # Controller halaman publik & autentikasi
+│   ├── Http/Requests/            # Validasi server-side (FormRequest)
+│   ├── Models/                   # Model Eloquent & trait HasUniqueSlug
+│   └── Support/                  # ImageUploader, PortalContent, PortalData
+├── database/
+│   ├── migrations/               # Skema database
+│   └── seeders/                  # DatabaseSeeder (akun & data contoh)
+├── design/                       # Hasil ekspor desain Google Stitch & DESIGN.md
+├── docs/                         # PRD dan catatan prompt pengembangan
+├── resources/views/              # Template & komponen Blade (public, admin, ui)
+├── routes/                       # portal.php & admin.php
+├── tests/Feature/                # Pengujian otomatis (PHPUnit)
+├── Caddyfile                     # Konfigurasi server FrankenPHP/Caddy
+├── Dockerfile.vercel             # Multi-stage build untuk Vercel
+└── vercel.json                   # Konfigurasi layanan container Vercel
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Instalasi & Menjalankan di Lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Masuk ke direktori aplikasi:**
+   ```bash
+   cd portal-keagamaan
+   ```
 
-## Code of Conduct
+2. **Pasang dependensi PHP & JavaScript:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Salin dan atur konfigurasi environment:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Untuk pengembangan lokal dengan SQLite, biarkan `DB_CONNECTION=sqlite`. Untuk PostgreSQL (Supabase), isi kredensial `DB_*` sesuai proyek Supabase Anda.
 
-## Security Vulnerabilities
+4. **Jalankan migrasi, seeder, dan storage link:**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. **Build aset frontend atau jalankan mode pengembangan:**
+   ```bash
+   # Mode development (server Laravel + Vite + queue + log)
+   composer run dev
 
-## License
+   # Atau build produksi
+   npm run build
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Akun Default (Seeder)
+> Segera ubah kata sandi pada lingkungan produksi.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@uimadani.ac.id` | `password` |
+| Editor | `editor@uimadani.ac.id` | `password` |
+
+---
+
+## Unggah Gambar & Supabase Storage
+
+Modul **Berita**, **Pengumuman**, dan **Agenda Kajian** mendukung unggah gambar format **JPG, PNG, atau WebP** (maksimal **2 MB**) melalui `App\Support\ImageUploader`:
+- **Lokal (fallback):** tersimpan di `storage/app/public` (memerlukan `php artisan storage:link`).
+- **Produksi (Vercel):** otomatis menggunakan **Supabase Storage** (disk `supabase`) apabila paket `league/flysystem-aws-s3-v3` terpasang dan seluruh variabel berikut terisi:
+
+```env
+SUPABASE_STORAGE_KEY=<S3 Access Key ID>
+SUPABASE_STORAGE_SECRET=<S3 Secret Access Key>
+SUPABASE_STORAGE_BUCKET=portal-media
+SUPABASE_STORAGE_REGION=ap-southeast-1
+SUPABASE_STORAGE_ENDPOINT=https://<project-ref>.storage.supabase.co/storage/v1/s3
+SUPABASE_STORAGE_URL=https://<project-ref>.supabase.co/storage/v1/object/public/portal-media
+```
+
+Pastikan bucket di Supabase dibuat dengan akses **Public** agar URL gambar dapat ditampilkan langsung di halaman publik.
+
+---
+
+## Deployment ke Vercel
+
+Proyek ini dikonfigurasi untuk **Vercel Container Runtime** melalui `vercel.json`, `Dockerfile.vercel`, dan `Caddyfile`:
+- Tahap build Docker membangun aset Vite (`npm run build`), memasang dependensi Composer (`--no-dev`), lalu menjalankan aplikasi dengan FrankenPHP.
+- Pastikan konfigurasi berikut diatur di **Vercel → Settings → Environment Variables**:
+  - `APP_KEY`
+  - `APP_ENV=production`
+  - `APP_DEBUG=false`
+  - `APP_URL=https://<domain-anda>.vercel.app`
+  - `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`
+  - Seluruh variabel `SUPABASE_STORAGE_*` agar berkas unggahan tersimpan permanen.
+- `bootstrap/app.php` dan `app/Providers/AppServiceProvider.php` sudah dikonfigurasi dengan `trustProxies(at: '*')` serta `URL::forceScheme('https')` pada environment `production` agar aset Vite/CSS dimuat melalui HTTPS.
+
+---
+
+## Pengujian
+
+Jalankan seluruh pengujian fitur menggunakan:
+
+```bash
+php artisan test
+```
+
+Pengujian mencakup autentikasi, otorisasi role (`Editor` ditolak `403` pada `/admin/users`), validasi input, CRUD Berita/Pengumuman/Agenda Kajian (termasuk unggah & hapus gambar), pencarian *case-insensitive*, paginasi, dan halaman publik.
+
+---
+
+## Referensi Dokumentasi
+
+- [docs/PRD.md](docs/PRD.md) — Dokumen kebutuhan produk (Product Requirement Document)
+- [design/DESIGN.md](design/DESIGN.md) — Sistem desain **Madani Academic** (warna, tipografi, komponen, layout)
